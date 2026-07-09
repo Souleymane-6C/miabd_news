@@ -1,42 +1,19 @@
 <?php
 /**
- * Formulaire d'ajout / modification d'un article.
- *  - Sans id : création.
- *  - Avec ?id=<id> : modification.
+ * Vue : formulaire d'ajout / modification d'un article.
+ * Variables : $article (null si création), $categories, $old, $errors.
  */
-require_once __DIR__ . '/../includes/functions.php';
-session_start();
+$isEdit = $article !== null;
 
-$basePath = '../';
-
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-$isEdit = $id > 0;
-$article = $isEdit ? getArticleById($id) : null;
-
-if ($isEdit && !$article) {
-    header('Location: index.php');
-    exit;
-}
-
-$categories = getCategories();
-
-// Valeurs d'anciennes saisies (si erreur de validation)
-$old = $_SESSION['old'] ?? null;
-$errors = $_SESSION['errors'] ?? [];
-unset($_SESSION['old'], $_SESSION['errors']);
-
+// Valeur d'un champ : ancienne saisie > valeur de l'article > défaut
 $val = function (string $field, $default = '') use ($old, $article) {
-    if ($old && isset($old[$field])) return $old[$field];
+    if (array_key_exists($field, $old)) return $old[$field];
     if ($article && isset($article[$field])) return $article[$field];
     return $default;
 };
-
-$pageTitle = ($isEdit ? 'Modifier' : 'Nouvel') . ' article — MIABD News';
-require __DIR__ . '/../includes/header.php';
 ?>
-
 <div class="container container-narrow">
-    <a href="index.php" class="back-link">← Retour au tableau de bord</a>
+    <a href="<?= url('admin') ?>" class="back-link">← Retour au tableau de bord</a>
 
     <div class="form-header">
         <span class="hero-eyebrow"><?= $isEdit ? 'Édition' : 'Création' ?></span>
@@ -51,7 +28,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
     <?php endif; ?>
 
-    <form action="article-save.php" method="post" class="form-card" novalidate>
+    <form action="<?= url('admin/article/enregistrer') ?>" method="post" class="form-card" novalidate>
         <?php if ($isEdit): ?>
             <input type="hidden" name="id" value="<?= (int) $article['id'] ?>">
         <?php endif; ?>
@@ -81,12 +58,10 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="form-actions">
-            <a href="index.php" class="btn btn-ghost">Annuler</a>
+            <a href="<?= url('admin') ?>" class="btn btn-ghost">Annuler</a>
             <button type="submit" class="btn btn-primary">
                 <?= $isEdit ? '✓ Enregistrer les modifications' : '✓ Publier l\'article' ?>
             </button>
         </div>
     </form>
 </div>
-
-<?php require __DIR__ . '/../includes/footer.php'; ?>

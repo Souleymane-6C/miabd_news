@@ -10,15 +10,15 @@
             </div>
         </div>
         <nav class="footer-links">
-            <a href="<?= ($basePath ?? '') ?>index.php">Accueil</a>
-            <?php foreach (getCategories() as $cat): ?>
-                <a href="<?= ($basePath ?? '') ?>index.php?categorie=<?= (int) $cat['id'] ?>"><?= e($cat['libelle']) ?></a>
+            <a href="<?= url() ?>">Accueil</a>
+            <?php foreach ($navCategories as $cat): ?>
+                <a href="<?= url('categorie/' . (int) $cat['id']) ?>"><?= e($cat['libelle']) ?></a>
             <?php endforeach; ?>
         </nav>
-        <p class="footer-copy">© <?= date('Y') ?> MIABD News — Projet Ingénierie Logicielle · v1</p>
+        <p class="footer-copy">© <?= date('Y') ?> MIABD News — Projet Ingénierie Logicielle · v2 (MVC)</p>
     </div>
 </footer>
 
-<script src="<?= ($basePath ?? '') ?>assets/js/main.js"></script>
+<script src="<?= asset('js/main.js') ?>"></script>
 </body>
 </html>

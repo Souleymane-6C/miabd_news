@@ -1,20 +1,12 @@
 <?php
 /**
- * En-tête commun : <head>, barre de navigation avec catégories dynamiques.
- * Variables attendues (optionnelles) :
- *   $pageTitle      : titre de la page
- *   $activeCategory : id de la catégorie active (pour surligner l'onglet)
- *   $activeHome     : true si l'onglet « Accueil » est actif
+ * Layout — en-tête commun (<head> + navigation dynamique).
+ * Variables optionnelles : $pageTitle, $activeHome, $activeCategory.
+ * $navCategories est fourni par Controller::render().
  */
-require_once __DIR__ . '/functions.php';
-
-$navCategories = getCategories();
-$pageTitle     = $pageTitle      ?? 'MIABD News — L\'actualité au Sénégal et dans le monde';
-$activeCategory = $activeCategory ?? null;
+$pageTitle      = $pageTitle      ?? 'MIABD News — L\'actualité au Sénégal et dans le monde';
 $activeHome     = $activeHome     ?? false;
-
-// Chemin de base (les pages admin sont dans un sous-dossier)
-$baseUrl = ($basePath ?? '');
+$activeCategory = $activeCategory ?? null;
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -26,13 +18,13 @@ $baseUrl = ($basePath ?? '');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= $baseUrl ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
 </head>
 <body>
 
 <header class="site-header" id="siteHeader">
     <div class="header-inner">
-        <a href="<?= $baseUrl ?>index.php" class="brand">
+        <a href="<?= url() ?>" class="brand">
             <span class="brand-mark">M</span>
             <span class="brand-text">MIABD<span class="brand-accent">News</span></span>
         </a>
@@ -42,18 +34,18 @@ $baseUrl = ($basePath ?? '');
         </button>
 
         <nav class="main-nav" id="mainNav">
-            <a href="<?= $baseUrl ?>index.php" class="nav-link <?= $activeHome ? 'is-active' : '' ?>">Accueil</a>
+            <a href="<?= url() ?>" class="nav-link <?= $activeHome ? 'is-active' : '' ?>">Accueil</a>
             <?php foreach ($navCategories as $cat):
                 [$color] = categoryColor($cat['libelle']);
                 $isActive = ($activeCategory !== null && (int) $activeCategory === (int) $cat['id']);
             ?>
-                <a href="<?= $baseUrl ?>index.php?categorie=<?= (int) $cat['id'] ?>"
+                <a href="<?= url('categorie/' . (int) $cat['id']) ?>"
                    class="nav-link <?= $isActive ? 'is-active' : '' ?>"
                    style="--cat-color: <?= $color ?>">
                     <?= e($cat['libelle']) ?>
                 </a>
             <?php endforeach; ?>
-            <a href="<?= $baseUrl ?>admin/index.php" class="nav-link nav-admin">
+            <a href="<?= url('admin') ?>" class="nav-link nav-admin">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                 Gérer
             </a>

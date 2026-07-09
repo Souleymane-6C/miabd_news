@@ -1,0 +1,15 @@
+# Redirige toutes les requêtes (sauf fichiers/dossiers existants) vers le
+# contrôleur frontal index.php. Le chemin demandé est passé en paramètre ?url=.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ne pas réécrire les fichiers et dossiers réellement présents (assets…)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Tout le reste passe par le point d'entrée unique
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# Empêche l'accès direct au dossier app/ (logique métier)
+RewriteRule ^app/ - [F,L]

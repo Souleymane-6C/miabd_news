@@ -1,32 +1,16 @@
 <?php
 /**
- * Tableau de bord d'administration.
- * Liste les articles et les catégories avec les actions CRUD.
+ * Vue : tableau de bord d'administration.
+ * Variables : $articles, $categories, $counts, $flash.
  */
-require_once __DIR__ . '/../includes/functions.php';
-session_start();
-
-$basePath = '../';
-
-$articles = getArticles();
-$categories = getCategories();
-$counts = getArticleCountByCategorie();
-
-// Message flash (succès/erreur après une action)
-$flash = $_SESSION['flash'] ?? null;
-unset($_SESSION['flash']);
-
-$pageTitle = 'Administration — MIABD News';
-require __DIR__ . '/../includes/header.php';
 ?>
-
 <div class="container">
     <div class="admin-header">
         <div>
             <span class="hero-eyebrow">Espace de gestion</span>
             <h1 class="admin-title">Tableau de bord</h1>
         </div>
-        <a href="article-form.php" class="btn btn-primary">＋ Nouvel article</a>
+        <a href="<?= url('admin/article/nouveau') ?>" class="btn btn-primary">＋ Nouvel article</a>
     </div>
 
     <?php if ($flash): ?>
@@ -50,7 +34,7 @@ require __DIR__ . '/../includes/header.php';
     <section class="admin-section">
         <div class="section-head">
             <h2 class="section-title">Articles</h2>
-            <a href="article-form.php" class="btn btn-sm btn-outline">＋ Ajouter</a>
+            <a href="<?= url('admin/article/nouveau') ?>" class="btn btn-sm btn-outline">＋ Ajouter</a>
         </div>
 
         <?php if (empty($articles)): ?>
@@ -71,19 +55,18 @@ require __DIR__ . '/../includes/header.php';
                         [$color, $bg] = categoryColor($a['categorie_libelle']); ?>
                         <tr>
                             <td>
-                                <a href="../article.php?id=<?= (int) $a['id'] ?>" class="row-title"><?= e($a['titre']) ?></a>
+                                <a href="<?= url('article/' . (int) $a['id']) ?>" class="row-title"><?= e($a['titre']) ?></a>
                             </td>
                             <td>
-                                <span class="tag" style="--cat-color: <?= $color ?>; --cat-bg: <?= $bg ?>;">
+                                <span class="tag" style="--cat-color: <?= $color ?>;">
                                     <?= e($a['categorie_libelle'] ?? 'Non classé') ?>
                                 </span>
                             </td>
                             <td class="muted nowrap"><?= formatDate($a['dateCreation']) ?></td>
                             <td class="col-actions">
-                                <a href="article-form.php?id=<?= (int) $a['id'] ?>" class="btn-icon" title="Modifier">✎</a>
-                                <form action="article-delete.php" method="post" class="inline-form"
+                                <a href="<?= url('admin/article/' . (int) $a['id'] . '/modifier') ?>" class="btn-icon" title="Modifier">✎</a>
+                                <form action="<?= url('admin/article/' . (int) $a['id'] . '/supprimer') ?>" method="post" class="inline-form"
                                       onsubmit="return confirm('Supprimer définitivement cet article ?');">
-                                    <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
                                     <button type="submit" class="btn-icon btn-icon-danger" title="Supprimer">🗑</button>
                                 </form>
                             </td>
@@ -103,7 +86,7 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="cat-manager">
             <!-- Formulaire d'ajout -->
-            <form action="categorie-save.php" method="post" class="cat-add-form">
+            <form action="<?= url('admin/categorie/enregistrer') ?>" method="post" class="cat-add-form">
                 <input type="text" name="libelle" placeholder="Nom de la nouvelle catégorie"
                        maxlength="50" required>
                 <button type="submit" class="btn btn-primary">＋ Ajouter</button>
@@ -122,15 +105,14 @@ require __DIR__ . '/../includes/header.php';
                             <div class="cat-actions">
                                 <button type="button" class="btn-icon" title="Renommer"
                                         onclick="toggleCatEdit(<?= (int) $c['id'] ?>)">✎</button>
-                                <form action="categorie-delete.php" method="post" class="inline-form"
+                                <form action="<?= url('admin/categorie/' . (int) $c['id'] . '/supprimer') ?>" method="post" class="inline-form"
                                       onsubmit="return confirm('Supprimer la catégorie « <?= e($c['libelle']) ?> » ? Les articles liés ne seront pas supprimés.');">
-                                    <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
                                     <button type="submit" class="btn-icon btn-icon-danger" title="Supprimer">🗑</button>
                                 </form>
                             </div>
                         </div>
-                        <!-- Edition inline -->
-                        <form action="categorie-save.php" method="post" class="cat-edit" id="cat-edit-<?= (int) $c['id'] ?>" hidden>
+                        <!-- Édition inline -->
+                        <form action="<?= url('admin/categorie/enregistrer') ?>" method="post" class="cat-edit" id="cat-edit-<?= (int) $c['id'] ?>" hidden>
                             <input type="hidden" name="id" value="<?= (int) $c['id'] ?>">
                             <input type="text" name="libelle" value="<?= e($c['libelle']) ?>" maxlength="50" required>
                             <button type="submit" class="btn btn-sm btn-primary">Enregistrer</button>
@@ -142,5 +124,3 @@ require __DIR__ . '/../includes/header.php';
         </div>
     </section>
 </div>
-
-<?php require __DIR__ . '/../includes/footer.php'; ?>
