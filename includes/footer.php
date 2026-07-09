@@ -5,7 +5,7 @@
         <div class="footer-brand">
             <span class="brand-mark">M</span>
             <div>
-                <p class="footer-title">MGLSI<span class="brand-accent">News</span></p>
+                <p class="footer-title">MIABD<span class="brand-accent">News</span></p>
                 <p class="footer-tagline">L'actualité au Sénégal et dans le monde.</p>
             </div>
         </div>
@@ -15,7 +15,7 @@
                 <a href="<?= ($basePath ?? '') ?>index.php?categorie=<?= (int) $cat['id'] ?>"><?= e($cat['libelle']) ?></a>
             <?php endforeach; ?>
         </nav>
-        <p class="footer-copy">© <?= date('Y') ?> MGLSI News — Projet Ingénierie Logicielle · v1</p>
+        <p class="footer-copy">© <?= date('Y') ?> MIABD News — Projet Ingénierie Logicielle · v1</p>
     </div>
 </footer>
 

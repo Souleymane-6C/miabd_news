@@ -9,7 +9,7 @@
 require_once __DIR__ . '/functions.php';
 
 $navCategories = getCategories();
-$pageTitle     = $pageTitle      ?? 'MGLSI News — L\'actualité au Sénégal et dans le monde';
+$pageTitle     = $pageTitle      ?? 'MIABD News — L\'actualité au Sénégal et dans le monde';
 $activeCategory = $activeCategory ?? null;
 $activeHome     = $activeHome     ?? false;
 
@@ -22,7 +22,7 @@ $baseUrl = ($basePath ?? '');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($pageTitle) ?></title>
-    <meta name="description" content="MGLSI News, votre source d'actualités au Sénégal et dans le monde : sport, santé, éducation, politique, économie.">
+    <meta name="description" content="MIABD News, votre source d'actualités au Sénégal et dans le monde : sport, santé, éducation, politique, économie.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ $baseUrl = ($basePath ?? '');
     <div class="header-inner">
         <a href="<?= $baseUrl ?>index.php" class="brand">
             <span class="brand-mark">M</span>
-            <span class="brand-text">MGLSI<span class="brand-accent">News</span></span>
+            <span class="brand-text">MIABD<span class="brand-accent">News</span></span>
         </a>
 
         <button class="nav-toggle" id="navToggle" aria-label="Menu">

@@ -1,6 +1,6 @@
-# 📰 MGLSI News
+# 📰 MIABD News
 
-Application d'actualités **Sénégal & Monde** — Projet d'Ingénierie Logicielle (Master MGLSI).
+Application d'actualités **Sénégal & Monde** — Projet d'Ingénierie Logicielle (Master MIABD).
 
 Développée de façon **incrémentale**, version après version, jusqu'à atteindre une architecture **MVC** complète.
 
@@ -27,9 +27,9 @@ Développée de façon **incrémentale**, version après version, jusqu'à attei
 ## 🚀 Installation
 
 ### 1. Placer le projet
-Le dossier `mglsi_news/` doit se trouver dans le répertoire **`htdocs`** de XAMPP :
+Le dossier `MIABD_news/` doit se trouver dans le répertoire **`htdocs`** de XAMPP :
 ```
-C:\xampp\htdocs\mglsi_news
+C:\xampp\htdocs\MIABD_news
 ```
 
 ### 2. Démarrer XAMPP
@@ -38,15 +38,15 @@ Ouvrez le **panneau de contrôle XAMPP** et démarrez **Apache** et **MySQL**.
 ### 3. Importer la base de données
 **Option A — phpMyAdmin**
 1. Ouvrez http://localhost/phpmyadmin
-2. Onglet *Importer* → choisissez `database/mglsi_news.sql` → *Exécuter*.
+2. Onglet *Importer* → choisissez `database/MIABD_news.sql` → *Exécuter*.
 
 **Option B — ligne de commande**
 ```bash
-C:\xampp\mysql\bin\mysql.exe -u root < database/mglsi_news.sql
+C:\xampp\mysql\bin\mysql.exe -u root < database/MIABD_news.sql
 ```
 
 ### 4. Lancer l'application
-Ouvrez : **http://localhost/mglsi_news**
+Ouvrez : **http://localhost/MIABD_news**
 
 > ℹ️ Les identifiants de connexion sont dans [`config/database.php`](config/database.php).
 > Par défaut : utilisateur `root`, sans mot de passe (configuration standard XAMPP).
@@ -56,7 +56,7 @@ Ouvrez : **http://localhost/mglsi_news**
 ## 📁 Structure du projet
 
 ```
-mglsi_news/
+MIABD_news/
 ├── config/
 │   └── database.php          # Connexion PDO
 ├── includes/
@@ -74,7 +74,7 @@ mglsi_news/
 │   ├── categorie-save.php
 │   └── categorie-delete.php
 ├── database/
-│   └── mglsi_news.sql        # Schéma + données réelles
+│   └── MIABD_news.sql        # Schéma + données réelles
 ├── index.php                 # Accueil + filtre par catégorie
 ├── article.php               # Détail d'un article
 └── README.md
@@ -103,9 +103,9 @@ git checkout -b v2
 ### Publier sur GitHub
 ```bash
 gh auth login                                   # 1re fois : se connecter
-gh repo create mglsi_news --public --source=. --push
+gh repo create MIABD_news --public --source=. --push
 # ou avec un dépôt déjà créé :
-git remote add origin https://github.com/<utilisateur>/mglsi_news.git
+git remote add origin https://github.com/<utilisateur>/MIABD_news.git
 git push -u origin v1
 ```
 
@@ -119,4 +119,4 @@ git push -u origin v1
 
 ---
 
-*Projet réalisé dans le cadre du Master MGLSI — module Ingénierie Logicielle.*
+*Projet réalisé dans le cadre du Master MIABD — module Ingénierie Logicielle.*

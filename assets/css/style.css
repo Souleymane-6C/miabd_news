@@ -1,17 +1,17 @@
 /* =====================================================================
-   MGLSI News — Design System (v1)
+   MIABD News — Design System (v1)
    Style « magazine » premium : sérif éditoriale + sans-serif nette.
    ===================================================================== */
 
 :root {
     /* Couleurs de base */
-    --ink:        #14110f;   /* texte principal, presque noir chaud */
-    --ink-soft:   #4a4540;
-    --muted:      #8a8078;
-    --line:       #e7e2db;
-    --paper:      #faf7f2;   /* fond crème */
+    --ink:        #14110f;   /* texte principal, presque noir */
+    --ink-soft:   #45464a;
+    --muted:      #8a8b91;
+    --line:       #ececee;
+    --paper:      #ffffff;   /* fond blanc pur */
     --surface:    #ffffff;
-    --surface-2:  #f4efe8;
+    --surface-2:  #f7f7f8;
 
     /* Accent de marque */
     --accent:     #c8102e;   /* rouge presse */
@@ -72,7 +72,7 @@ button { font-family: inherit; cursor: pointer; }
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(250, 247, 242, .82);
+    background: rgba(255, 255, 255, .85);
     backdrop-filter: saturate(180%) blur(14px);
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--line);
@@ -560,17 +560,22 @@ button { font-family: inherit; cursor: pointer; }
 .data-table td { padding: 15px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .data-table tr:last-child td { border-bottom: none; }
 .data-table tbody tr { transition: background var(--transition); }
-.data-table tbody tr:hover { background: var(--paper); }
+.data-table tbody tr:hover { background: var(--surface-2); }
 .row-title { font-weight: 600; color: var(--ink); }
 .row-title:hover { color: var(--accent); }
 .nowrap { white-space: nowrap; }
 .col-actions { text-align: right; white-space: nowrap; }
 
 .tag {
-    display: inline-block;
-    font-size: 12px; font-weight: 700;
-    color: var(--cat-color); background: var(--cat-bg);
-    padding: 4px 11px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13.5px; font-weight: 600;
+    color: var(--ink);
+}
+.tag::before {
+    content: '';
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cat-color);
+    flex-shrink: 0;
 }
 
 .btn-icon {
@@ -604,7 +609,7 @@ button { font-family: inherit; cursor: pointer; }
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: 14px 16px;
-    background: var(--paper);
+    background: var(--surface-2);
     transition: var(--transition);
 }
 .cat-item:hover { border-color: color-mix(in srgb, var(--cat-color) 45%, var(--line)); }
@@ -612,8 +617,7 @@ button { font-family: inherit; cursor: pointer; }
 .cat-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--cat-color); flex-shrink: 0; }
 .cat-name { font-weight: 600; color: var(--ink); }
 .cat-count {
-    font-size: 12.5px; color: var(--cat-color); background: var(--cat-bg);
-    padding: 3px 10px; border-radius: 999px; font-weight: 600;
+    font-size: 13px; color: var(--muted); font-weight: 500;
 }
 .cat-actions { margin-left: auto; display: flex; gap: 8px; }
 .cat-edit { display: flex; gap: 10px; align-items: center; margin-top: 4px; }

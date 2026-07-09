@@ -16,7 +16,7 @@ $counts = getArticleCountByCategorie();
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
-$pageTitle = 'Administration — MGLSI News';
+$pageTitle = 'Administration — MIABD News';
 require __DIR__ . '/../includes/header.php';
 ?>
 

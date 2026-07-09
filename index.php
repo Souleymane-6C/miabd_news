@@ -24,8 +24,8 @@ $counts   = getArticleCountByCategorie();
 $activeHome     = ($categorieId === null);
 $activeCategory = $categorieId;
 $pageTitle = $categorie
-    ? $categorie['libelle'] . ' — MGLSI News'
-    : 'MGLSI News — L\'actualité au Sénégal et dans le monde';
+    ? $categorie['libelle'] . ' — MIABD News'
+    : 'MIABD News — L\'actualité au Sénégal et dans le monde';
 
 require __DIR__ . '/includes/header.php';
 
@@ -53,7 +53,7 @@ if ($categorieId === null && count($articles) > 0) {
         <div class="container">
             <span class="hero-eyebrow">Édition du <?= formatDate(date('Y-m-d')) ?></span>
             <h1 class="home-title">Toute l'actualité,<br><em>au même endroit.</em></h1>
-            <p class="home-lead">Sport, santé, éducation, politique et économie — les faits qui comptent, au Sénégal et dans le monde.</p>
+            <p class="home-lead">Sport, santé, éducation, politique et économie,  les faits qui comptent, au Sénégal et dans le monde.</p>
         </div>
     </section>
 <?php endif; ?>

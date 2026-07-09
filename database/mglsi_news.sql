@@ -1,12 +1,12 @@
 -- =====================================================================
---  MGLSI News — Base de données (v1)
+--  MIABD News — Base de données (v1)
 --  À importer via phpMyAdmin ou :
---    C:\xampp\mysql\bin\mysql.exe -u root < database\mglsi_news.sql
+--    C:\xampp\mysql\bin\mysql.exe -u root < database\MIABD_news.sql
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS mglsi_news
+CREATE DATABASE IF NOT EXISTS MIABD_news
     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE mglsi_news;
+USE MIABD_news;
 
 -- Garantit la bonne interprétation des accents (é, à, ç…) à l'import
 SET NAMES utf8mb4;

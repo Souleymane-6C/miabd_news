@@ -31,7 +31,7 @@ $val = function (string $field, $default = '') use ($old, $article) {
     return $default;
 };
 
-$pageTitle = ($isEdit ? 'Modifier' : 'Nouvel') . ' article — MGLSI News';
+$pageTitle = ($isEdit ? 'Modifier' : 'Nouvel') . ' article — MIABD News';
 require __DIR__ . '/../includes/header.php';
 ?>
 

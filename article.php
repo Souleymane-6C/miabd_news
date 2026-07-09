@@ -12,7 +12,7 @@ $article = $id ? getArticleById($id) : null;
 
 if (!$article) {
     http_response_code(404);
-    $pageTitle = 'Article introuvable — MGLSI News';
+    $pageTitle = 'Article introuvable — MIABD News';
     require __DIR__ . '/includes/header.php';
     echo '<div class="container"><div class="empty-state">'
        . '<div class="empty-icon">🔍</div>'
@@ -31,7 +31,7 @@ $related = getRelatedArticles(
 );
 
 $activeCategory = $article['categorie'] !== null ? (int) $article['categorie'] : null;
-$pageTitle = $article['titre'] . ' — MGLSI News';
+$pageTitle = $article['titre'] . ' — MIABD News';
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
             <div class="article-meta">
                 <span class="author">
                     <span class="author-avatar"><?= categoryInitial($article['categorie_libelle']) ?></span>
-                    Rédaction MGLSI
+                    Rédaction MIABD
                 </span>
                 <span class="dot">•</span>
                 <span><?= formatDate($article['dateCreation']) ?></span>

@@ -7,12 +7,12 @@
  * que l'application fonctionne immédiatement.
  *
  * Si vous préférez utiliser l'utilisateur dédié créé dans le script SQL
- * (mglsi_user / passer), modifiez DB_USER et DB_PASS ci-dessous.
+ * (MIABD_user / passer), modifiez DB_USER et DB_PASS ci-dessous.
  */
 
 define('DB_HOST', '127.0.0.1');
-define('DB_NAME', 'mglsi_news');
-define('DB_USER', 'root');   // ou 'mglsi_user'
+define('DB_NAME', 'MIABD_news');
+define('DB_USER', 'root');   // ou 'MIABD_user'
 define('DB_PASS', '');       // ou 'passer'
 define('DB_CHARSET', 'utf8mb4');
 
@@ -42,7 +42,7 @@ function getPDO(): PDO
                 . 'border:1px solid #e2001a;border-radius:12px;background:#fff5f5;color:#333">'
                 . '<h2 style="color:#e2001a;margin-top:0">Connexion à la base impossible</h2>'
                 . '<p>Vérifiez que <strong>MySQL est démarré dans XAMPP</strong> et que la base '
-                . '<code>mglsi_news</code> a bien été importée.</p>'
+                . '<code>MIABD_news</code> a bien été importée.</p>'
                 . '<p style="color:#888;font-size:13px">Détail : ' . htmlspecialchars($e->getMessage()) . '</p>'
                 . '</div>'
             );
