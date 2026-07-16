@@ -3,6 +3,17 @@
  * Vue : détail d'un article.
  * Variables : $article, $related.
  */
+if (!isset($article) || !is_array($article)) {
+    $article = [
+        'categorie_libelle' => null,
+        'categorie' => null,
+        'titre' => '',
+        'dateCreation' => null,
+        'contenu' => '',
+        'dateModification' => null,
+        'id' => null,
+    ];
+}
 [$color, $bg] = categoryColor($article['categorie_libelle']);
 ?>
 <article class="article" style="--cat-color: <?= $color ?>; --cat-bg: <?= $bg ?>;">
